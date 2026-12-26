@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>카에룽 일본어 한자</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;text-align:center;margin:40vh 20px 0;color:#17171a;background:#fff}</style>
+</head>
+<body>
+<p>공부 기록을 옮기는 중이에요…</p>
+<script>
+/* 이 주소(github.io)에 저장된 공부 기록을 새 주소로 넘겨주는 페이지. 기록은 # 뒤에 담아 서버로는 가지 않음. 여기 기록은 지우지 않음.
+   보내는 곳은 아래 주소로 고정. 이 저장소를 지우면 옛 기록을 못 옮김 */
+(async()=>{
+  const T=location.hostname==='localhost'&&location.port==='8802';
+  const N=T?'http://localhost:8801/':'https://kaerung.eomyonghyun.xyz/';
+  const n=location.hash.slice(1);
+  if(!/^[a-z0-9]{8,30}$/.test(n)){location.replace(N);return}
+  let out='';
+  try{
+    const o={};
+    for(const k of Object.keys(localStorage))if(/^kanji-note/.test(k)&&k!=='kanji-note-fbr')o[k]=localStorage.getItem(k);
+    if(o['kanji-note-v3']){
+      let b=new TextEncoder().encode(JSON.stringify(o)),w='r';
+      if(window.CompressionStream&&window.DecompressionStream){b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());w='z'}
+      let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+      out='.'+w+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }
+  }catch(e){out=''}
+  location.replace(N+'moved.html#'+n+out);
+})();
+</script>
+</body>
+</html>
